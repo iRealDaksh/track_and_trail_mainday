@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Emergency Demo - STTSE</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/accessibility.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt me-2"></i>
+                STTSE - Accessibility Demo
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">
+                    <i class="fas fa-home me-2"></i>Home
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1 class="display-4 mb-3">
+                    <i class="fas fa-universal-access me-3"></i>
+                    Accessibility Emergency System
+                </h1>
+                <p class="lead">Voice and text emergency features for elderly and disabled travelers</p>
+            </div>
+        </div>
+
+        <!-- Voice Recognition Demo -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-microphone me-2"></i>Voice Recognition Demo</h2>
+                <div class="text-center">
+                    <button class="btn btn-primary btn-lg" id="startVoiceDemo">
+                        <i class="fas fa-microphone me-2"></i>
+                        Start Voice Recognition
+                    </button>
+                    <div id="voiceFeedback" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Types -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-exclamation-triangle me-2"></i>Emergency Types</h2>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-danger btn-lg w-100" data-type="sos">
+                            <i class="fas fa-exclamation-triangle me-2"></i>SOS Emergency
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-success btn-lg w-100" data-type="medical">
+                            <i class="fas fa-ambulance me-2"></i>Medical Emergency
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-primary btn-lg w-100" data-type="police">
+                            <i class="fas fa-shield-alt me-2"></i>Police Emergency
+                        </button>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <button class="btn btn-warning btn-lg w-100" data-type="fire">
+                            <i class="fas fa-fire me-2"></i>Fire Emergency
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accessibility Features -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h2><i class="fas fa-cog me-2"></i>Accessibility Features</h2>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-outline-primary w-100" id="toggleHighContrast">
+                            <i class="fas fa-adjust me-2"></i>Toggle High Contrast
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-outline-primary w-100" id="toggleLargeText">
+                            <i class="fas fa-font me-2"></i>Toggle Large Text
+                        </button>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <button class="btn btn-outline-primary w-100" id="testTTS">
+                            <i class="fas fa-volume-up me-2"></i>Test Text-to-Speech
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instructions -->
+        <div class="alert alert-info">
+            <h5><i class="fas fa-info-circle me-2"></i>How to Use This Demo</h5>
+            <ol>
+                <li><strong>Voice Recognition:</strong> Click "Start Voice Recognition" and say "Help" or "Emergency"</li>
+                <li><strong>Emergency Types:</strong> Click any emergency type button to simulate an emergency alert</li>
+                <li><strong>Accessibility Features:</strong> Toggle high contrast and large text modes</li>
+                <li><strong>Text-to-Speech:</strong> Click "Test Text-to-Speech" to hear audio feedback</li>
+            </ol>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Accessibility Emergency JS -->
+    <script src="/js/accessibility-emergency.js"></script>
+    
+    <script>
+        // Simple demo functionality
+        document.getElementById('startVoiceDemo').addEventListener('click', function() {
+            if (window.accessibilityEmergency) {
+                window.accessibilityEmergency.startVoiceRecognition();
+                document.getElementById('voiceFeedback').textContent = 'Voice recognition started. Say "Help" or "Emergency"';
+            } else {
+                document.getElementById('voiceFeedback').textContent = 'Voice recognition not available in this browser';
+            }
+        });
+
+        document.getElementById('toggleHighContrast').addEventListener('click', function() {
+            document.body.classList.toggle('high-contrast');
+        });
+
+        document.getElementById('toggleLargeText').addEventListener('click', function() {
+            document.body.classList.toggle('large-text');
+        });
+
+        document.getElementById('testTTS').addEventListener('click', function() {
+            if (window.accessibilityEmergency) {
+                window.accessibilityEmergency.speak("This is a text-to-speech test. The accessibility system is working correctly.");
+            } else {
+                alert('Text-to-speech not available. This is a demo message.');
+            }
+        });
+
+        document.querySelectorAll('[data-type]').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.dataset.type;
+                if (window.accessibilityEmergency) {
+                    window.accessibilityEmergency.triggerVoiceEmergency(type, 'demo button');
+                } else {
+                    alert(`Demo: ${type.toUpperCase()} emergency triggered!`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

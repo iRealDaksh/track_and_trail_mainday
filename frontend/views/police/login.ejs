@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Login - STTSE</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    
+    <style>
+        .police-login {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .login-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            color: white;
+            max-width: 400px;
+            width: 100%;
+        }
+        
+        .police-badge {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .form-control {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            border-radius: 10px;
+        }
+        
+        .form-control:focus {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #4facfe;
+            color: white;
+            box-shadow: 0 0 0 0.2rem rgba(79, 172, 254, 0.25);
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        .btn-police {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-police:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        
+        .security-features {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .security-features h6 {
+            color: #4facfe;
+            margin-bottom: 15px;
+        }
+        
+        .security-features ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .security-features li {
+            padding: 5px 0;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .security-features li i {
+            color: #4facfe;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body class="police-login">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="login-card">
+                    <div class="text-center mb-4">
+                <div class="police-badge">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    <span data-translate="police.login.title">POLICE PORTAL</span>
+                </div>
+                <h3 data-translate="police.login.title">STTSE Police Dashboard</h3>
+                <p class="text-white-50" data-translate="police.login.subtitle">Secure access to tourist monitoring and emergency management</p>
+                    </div>
+
+                    <form id="policeLoginForm">
+                        <div class="mb-3">
+                            <label for="badgeNumber" class="form-label">
+                                <i class="fas fa-id-badge me-2"></i><span data-translate="police.login.badgeNumber">Badge Number</span>
+                            </label>
+                            <input type="text" class="form-control" id="badgeNumber" placeholder="Enter your badge number" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                <i class="fas fa-lock me-2"></i><span data-translate="police.login.password">Password</span>
+                            </label>
+                            <input type="password" class="form-control" id="password" placeholder="Enter your password" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="station" class="form-label">
+                                <i class="fas fa-building me-2"></i><span data-translate="police.login.station">Police Station</span>
+                            </label>
+                            <select class="form-control" id="station" required>
+                                <option value="" data-translate="police.login.station">Select Police Station</option>
+                                <option value="delhi-central" data-translate="police.login.stations.delhiCentral">Delhi Central Police Station</option>
+                                <option value="delhi-south" data-translate="police.login.stations.delhiSouth">Delhi South Police Station</option>
+                                <option value="delhi-north" data-translate="police.login.stations.delhiNorth">Delhi North Police Station</option>
+                                <option value="delhi-east" data-translate="police.login.stations.delhiEast">Delhi East Police Station</option>
+                                <option value="delhi-west" data-translate="police.login.stations.delhiWest">Delhi West Police Station</option>
+                                <option value="tourist-police" data-translate="police.login.stations.touristPolice">Tourist Police Unit</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="rank" class="form-label">
+                                <i class="fas fa-star me-2"></i><span data-translate="police.login.rank">Rank</span>
+                            </label>
+                            <select class="form-control" id="rank" required>
+                                <option value="" data-translate="police.login.rank">Select Rank</option>
+                                <option value="constable" data-translate="police.login.ranks.constable">Constable</option>
+                                <option value="head-constable" data-translate="police.login.ranks.headConstable">Head Constable</option>
+                                <option value="asi" data-translate="police.login.ranks.asi">Assistant Sub Inspector</option>
+                                <option value="si" data-translate="police.login.ranks.si">Sub Inspector</option>
+                                <option value="inspector" data-translate="police.login.ranks.inspector">Inspector</option>
+                                <option value="dsp" data-translate="police.login.ranks.dsp">Deputy Superintendent</option>
+                                <option value="sp" data-translate="police.login.ranks.sp">Superintendent</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe" data-translate="police.login.rememberMe">
+                                Remember me
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-police w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i>
+                            <span data-translate="police.login.loginButton">Access Police Dashboard</span>
+                        </button>
+                    </form>
+
+                    <div class="security-features">
+                        <h6><i class="fas fa-shield-alt me-2"></i><span data-translate="police.login.securityFeatures">Security Features</span></h6>
+                        <ul>
+                            <li><i class="fas fa-check"></i><span data-translate="police.login.encryptedCommunication">Encrypted communication</span></li>
+                            <li><i class="fas fa-check"></i><span data-translate="police.login.realTimeMonitoring">Real-time monitoring</span></li>
+                            <li><i class="fas fa-check"></i><span data-translate="police.login.digitalIdVerification">Digital ID verification</span></li>
+                            <li><i class="fas fa-check"></i><span data-translate="police.login.emergencyAlertSystem">Emergency alert system</span></li>
+                            <li><i class="fas fa-check"></i><span data-translate="police.login.efirGeneration">E-FIR generation</span></li>
+                        </ul>
+                    </div>
+
+                    <div class="text-center mt-3">
+                        <small class="text-white-50">
+                            <i class="fas fa-info-circle me-1"></i>
+                            <span data-translate="police.login.authorizedPersonnel">Authorized personnel only. All activities are logged and monitored.</span>
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        document.getElementById('policeLoginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const formData = {
+                badgeNumber: document.getElementById('badgeNumber').value,
+                password: document.getElementById('password').value,
+                station: document.getElementById('station').value,
+                rank: document.getElementById('rank').value,
+                rememberMe: document.getElementById('rememberMe').checked
+            };
+
+            try {
+                const response = await fetch('/api/police/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Store auth token
+                    if (data.token) {
+                        localStorage.setItem('authToken', data.token);
+                        sessionStorage.setItem('authToken', data.token);
+                    }
+                    
+                    // Redirect to police dashboard
+                    window.location.href = '/police/dashboard';
+                } else {
+                    const error = await response.json();
+                    alert('Login failed: ' + (error.message || 'Invalid credentials'));
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                alert('Login failed. Please try again.');
+            }
+        });
+
+        // Auto-fill demo credentials for testing
+        document.addEventListener('DOMContentLoaded', () => {
+            // Demo credentials (remove in production)
+            document.getElementById('badgeNumber').value = 'POL001';
+            document.getElementById('password').value = 'police123';
+            document.getElementById('station').value = 'delhi-central';
+            document.getElementById('rank').value = 'inspector';
+        });
+    </script>
+</body>
+</html>

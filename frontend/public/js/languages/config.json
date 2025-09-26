@@ -1,0 +1,110 @@
+{
+    "defaultLanguage": "en",
+    "supportedLanguages": {
+        "en": {
+            "name": "English",
+            "nativeName": "English",
+            "file": "en.json",
+            "flag": "🇺🇸",
+            "direction": "ltr"
+        },
+        "hi": {
+            "name": "Hindi",
+            "nativeName": "हिंदी",
+            "file": "hi.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "as": {
+            "name": "Assamese",
+            "nativeName": "অসমীয়া",
+            "file": "as.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "mni": {
+            "name": "Manipuri",
+            "nativeName": "মৈতৈলোন্",
+            "file": "mni.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "brx": {
+            "name": "Bodo",
+            "nativeName": "बड़ो",
+            "file": "brx.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "kha": {
+            "name": "Khasi",
+            "nativeName": "Ka Ktien Khasi",
+            "file": "kha.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "lus": {
+            "name": "Mizo",
+            "nativeName": "Mizo ṭawng",
+            "file": "lus.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "trp": {
+            "name": "Kokborok",
+            "nativeName": "Kokborok",
+            "file": "trp.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "nag": {
+            "name": "Nagamese",
+            "nativeName": "Nagamese",
+            "file": "nag.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "bn": {
+            "name": "Bengali",
+            "nativeName": "বাংলা",
+            "file": "bn.json",
+            "flag": "🇧🇩",
+            "direction": "ltr"
+        },
+        "ta": {
+            "name": "Tamil",
+            "nativeName": "தமிழ்",
+            "file": "ta.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "te": {
+            "name": "Telugu",
+            "nativeName": "తెలుగు",
+            "file": "te.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "mr": {
+            "name": "Marathi",
+            "nativeName": "मराठी",
+            "file": "mr.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "ml": {
+            "name": "Malayalam",
+            "nativeName": "മലയാളം",
+            "file": "ml.json",
+            "flag": "🇮🇳",
+            "direction": "ltr"
+        },
+        "ur": {
+            "name": "Urdu",
+            "nativeName": "اردو",
+            "file": "ur.json",
+            "flag": "🇵🇰",
+            "direction": "rtl"
+        }
+    }
+}

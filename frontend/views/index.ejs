@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    
+    <!-- Preconnect for better performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Modern Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/light-theme.css">
+    <link rel="stylesheet" href="/css/enhancements.css">
+    <link rel="stylesheet" href="/css/accessibility.css">
+
+    <!-- Theme Color for Mobile -->
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fa">
+</head>
+<body>
+    <!-- Particle System -->
+    <div class="particles" id="particles"></div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt me-2"></i>
+                <span data-translate="nav.brand">STTSE</span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/" data-translate="nav.home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/guide" data-translate="nav.guides">Guides</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin" data-translate="nav.admin">Admin</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/tourist" data-translate="nav.dashboard">Dashboard</a>
+                    </li>
+                </ul>
+
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <button class="btn btn-sm me-2" id="langToggle">
+                            <i class="fas fa-language me-1"></i><span data-translate="nav.language">Language</span>
+                        </button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-sm me-2" id="themeToggle" title="Toggle Light/Dark Mode">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" id="home" 
+    style="min-height: 10vh; display: flex; align-items: center; justify-content: center; text-align: center; padding-top: 60px;"></section>
+    <div class="container d-flex flex-column align-items-center justify-content-center">
+        <div class="hero-content reveal">
+            <h1 class="hero-title">
+                <span data-translate="hero.title">Travel Smarter.</span><br>
+                <span class="text-gradient" data-translate="hero.titleHighlight">Stay Safer.</span>
+            </h1>
+            <p class="hero-subtitle" data-translate="hero.subtitle">
+                Experience the future of travel safety with our AI-powered ecosystem.
+                Real-time monitoring, instant alerts, and 24/7 protection for every journey.
+            </p>
+            <div class="hero-actions mt-4">
+                <a href="/tourist" class="btn btn-primary btn-lg me-3 hover-lift">
+                    <i class="fas fa-rocket me-2"></i>
+                    <span data-translate="hero.startJourney">Start Your Journey</span>
+                </a>
+                <button class="btn btn-danger btn-lg hover-scale" id="sosDemo">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    <span data-translate="hero.emergencyDemo">Emergency Demo</span>
+                </button>
+                <a href="/accessibility-demo" class="btn btn-info btn-lg hover-lift">
+                    <i class="fas fa-universal-access me-2"></i>
+                    <span data-translate="hero.accessibilityDemo">Accessibility Demo</span>
+                </a>
+                <a href="/police/login" class="btn btn-warning btn-lg hover-lift">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    <span data-translate="hero.policePortal">Police Portal</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section" id="features" style="padding-top: 100px;">
+        <div class="container">
+            <h2 class="section-title reveal" data-translate="features.title">Cutting-Edge Features</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card reveal-left hover-lift">
+                        <div class="feature-icon">
+                            <i class="fas fa-satellite-dish"></i>
+                        </div>
+                        <h4 data-translate="features.realTimeTracking.title">Real-Time Tracking</h4>
+                        <p data-translate="features.realTimeTracking.description">Advanced GPS monitoring with AI-powered location intelligence and predictive safety analytics.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card reveal hover-lift">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h4 data-translate="features.smartGeofencing.title">Smart Geofencing</h4>
+                        <p data-translate="features.smartGeofencing.description">Dynamic safety zones with machine learning algorithms that adapt to real-time threat assessments.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card reveal-right hover-lift">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4 data-translate="features.instantAlerts.title">Instant Alerts</h4>
+                        <p data-translate="features.instantAlerts.description">Lightning-fast emergency response system with multi-channel communication and automated escalation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Dashboard Section -->
+    <section class="section bg-glass" id="dashboard" style="padding-top: 100px;">
+        <div class="container">
+            <h2 class="section-title reveal" data-translate="dashboard.title">Live Safety Dashboard</h2>
+            <div class="row g-4">
+                <div class="col-md-3">
+                    <div class="card bg-glass hover-lift reveal-left">
+                        <div class="card-body text-center">
+                            <div class="stat-icon text-gradient">
+                                <i class="fas fa-users fa-2x"></i>
+                            </div>
+                            <h3 class="stat-number" id="activeTourists">247</h3>
+                            <p class="stat-label" data-translate="dashboard.activeTourists">Active Tourists</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-glass hover-lift reveal">
+                        <div class="card-body text-center">
+                            <div class="stat-icon text-gradient">
+                                <i class="fas fa-map-marker-alt fa-2x"></i>
+                            </div>
+                            <h3 class="stat-number" id="safeZones">156</h3>
+                            <p class="stat-label" data-translate="dashboard.safeZones">Safe Zones</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-glass hover-lift reveal">
+                        <div class="card-body text-center">
+                            <div class="stat-icon text-gradient">
+                                <i class="fas fa-user-tie fa-2x"></i>
+                            </div>
+                            <h3 class="stat-number" id="activeGuides">43</h3>
+                            <p class="stat-label" data-translate="dashboard.activeGuides">Active Guides</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card bg-glass hover-lift reveal-right">
+                        <div class="card-body text-center">
+                            <div class="stat-icon text-gradient">
+                                <i class="fas fa-exclamation-triangle fa-2x"></i>
+                            </div>
+                            <h3 class="stat-number" id="emergencyAlerts">0</h3>
+                            <p class="stat-label" data-translate="dashboard.emergencyAlerts">Emergency Alerts</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section" id="how-it-works" style="padding-top: 100px;">
+        <div class="container">
+            <h2 class="section-title reveal" data-translate="howItWorks.title">How It Works</h2>
+            <div class="row g-5 align-items-center">
+                <div class="col-md-6">
+                    <div class="steps reveal-left">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4 data-translate="howItWorks.step1.title">Register & Verify</h4>
+                                <p data-translate="howItWorks.step1.description">Quick digital ID creation with biometric verification and emergency contact setup.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4 data-translate="howItWorks.step2.title">Real-Time Monitoring</h4>
+                                <p data-translate="howItWorks.step2.description">AI-powered tracking with predictive analytics and automated safety assessments.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4 data-translate="howItWorks.step3.title">Instant Response</h4>
+                                <p data-translate="howItWorks.step3.description">Automated emergency protocols with multi-agency coordination and rapid deployment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="demo-phone reveal-right">
+                        <div class="phone-mockup">
+                            <div class="phone-screen">
+                                <div class="app-interface">
+                                    <div class="status-bar">
+                                        <span class="time">11:22</span>
+                                        <span class="battery">
+                                            <i class="fas fa-battery-three-quarters"></i>
+                                        </span>
+                                    </div>
+                                    <div class="app-content">
+                                        <h5 data-translate="howItWorks.safetyStatus">Safety Status</h5>
+                                        <div class="safety-indicator safe">
+                                            <i class="fas fa-shield-alt"></i>
+                                            <span data-translate="howItWorks.safeZone">SAFE ZONE</span>
+                                        </div>
+                                        <div class="location-info">
+                                            <i class="fas fa-map-marker-alt"></i>
+                                            <span>Connaught Place, Delhi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section" id="contact" style="padding-top: 100px;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="card bg-glass reveal hover-lift">
+                        <div class="card-body text-center p-5">
+                            <h3 class="mb-4" data-translate="contact.title">Ready to Transform Travel Safety?</h3>
+                            <p class="mb-4" data-translate="contact.subtitle">Join thousands of travelers who trust STTSE for their safety and security.</p>
+                            <div class="d-flex gap-3 justify-content-center flex-wrap">
+                                <a href="/tourist" class="btn btn-primary btn-lg hover-lift">
+                                    <i class="fas fa-user-plus me-2"></i>
+                                    <span data-translate="contact.getStarted">Get Started</span>
+                                </a>
+                                <a href="/guide" class="btn btn-outline-primary btn-lg hover-lift">
+                                    <i class="fas fa-handshake me-2"></i>
+                                    <span data-translate="contact.becomeGuide">Become a Guide</span>
+                                </a>
+                                <a href="/admin" class="btn btn-outline-primary btn-lg hover-lift">
+                                    <i class="fas fa-cog me-2"></i>
+                                    <span data-translate="contact.adminPortal">Admin Portal</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="footer-brand">
+                        <i class="fas fa-shield-alt me-2"></i>
+                        <span data-translate="nav.brand">STTSE</span>
+                    </div>
+                    <p class="footer-description" data-translate="footer.description">
+                        Smart Travel & Tourist Safety Ecosystem - Revolutionizing travel safety through AI and real-time monitoring.
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <div class="footer-links">
+                        <a href="#" class="footer-link" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                        <a href="#" class="footer-link" data-translate="footer.termsOfService">Terms of Service</a>
+                        <a href="#" class="footer-link" data-translate="footer.support">Support</a>
+                        <a href="#" class="footer-link" data-translate="footer.contact">Contact</a>
+                    </div>
+                    <div class="footer-social">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p data-translate="footer.copyright">&copy; 2024 STTSE. All rights reserved. Built with ❤️ for safer travels.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Emergency Button -->
+    <button class="fab" id="emergencyFab" title="Emergency SOS">
+        <i class="fas fa-exclamation-triangle"></i>
+    </button>
+
+    <!-- Accessibility Emergency Button -->
+    <button class="fab accessibility-fab" id="accessibilityFab" title="Accessibility Emergency">
+        <i class="fas fa-universal-access"></i>
+    </button>
+
+    <!-- SOS Modal -->
+    <div class="modal fade" id="sosModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header border-0">
+                    <h5 class="modal-title text-danger">
+                        <i class="fas fa-exclamation-triangle me-2 animate-pulse"></i>
+                        <span data-translate="emergency.title">EMERGENCY ALERT</span>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <i class="fas fa-satellite-dish fa-3x text-danger animate-pulse"></i>
+                    </div>
+                    <h4 class="text-danger" data-translate="emergency.demoActivated">Emergency Demo Activated!</h4>
+                    <p class="mb-3" data-translate="emergency.demoDescription">This is a demonstration of our emergency alert system.</p>
+                    <div class="alert alert-info">
+                        <strong data-translate="emergency.demoLocation">Demo Location:</strong> <span id="sosLocation">28.6129°N, 77.2295°E</span><br>
+                        <strong data-translate="emergency.alertTime">Alert Time:</strong> <span id="sosTime"></span>
+                    </div>
+                    <p class="text-muted" data-translate="emergency.realEmergencyText">In a real emergency, this would notify:</p>
+                    <ul class="list-unstyled">
+                        <li><i class="fas fa-check me-2 text-success"></i><span data-translate="emergency.localAuthorities">Local authorities</span></li>
+                        <li><i class="fas fa-check me-2 text-success"></i><span data-translate="emergency.emergencyContacts">Emergency contacts</span></li>
+                        <li><i class="fas fa-check me-2 text-success"></i><span data-translate="emergency.nearbyGuides">Nearby guides</span></li>
+                        <li><i class="fas fa-check me-2 text-success"></i><span data-translate="emergency.supportTeam">STTSE support team</span></li>
+                    </ul>
+                </div>
+                <div class="modal-footer border-0 justify-content-center">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">
+                        <i class="fas fa-check me-2"></i>
+                        <span data-translate="emergency.gotIt">Got It</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Socket.IO -->
+    <script src="/socket.io/socket.io.js"></script>
+    
+    <!-- Universal Language Switcher -->
+    <script src="/js/universal-language-switcher.js"></script>
+    
+    
+    <!-- Accessibility Emergency JS -->
+    <script src="/js/accessibility-emergency.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="/js/main.js"></script>
+    
+    <!-- Language Debug Script (temporary) -->
+    <script src="/js/language-debug.js"></script>
+</body>
+</html>

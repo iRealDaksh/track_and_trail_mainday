@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Police Route</title>
+</head>
+<body>
+    <h1>Testing Police Route</h1>
+    <button onclick="testPoliceRoute()">Test Police Login Route</button>
+    <div id="result"></div>
+
+    <script>
+        async function testPoliceRoute() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('/police/login');
+                if (response.ok) {
+                    resultDiv.innerHTML = '✅ Police login route is working! Status: ' + response.status;
+                } else {
+                    resultDiv.innerHTML = '❌ Police login route failed. Status: ' + response.status;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = '❌ Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+    "name": "kyc-verifier",
+    "version": "1.0.0",
+    "description": "Dummy KYC Verification Service for Tourist ID Platform",
+    "main": "server.js",
+    "type": "module",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "node server.js"
+    },
+    "dependencies": {
+        "express": "^4.18.2",
+        "cors": "^2.8.5",
+        "sqlite": "^5.1.1",
+        "sqlite3": "^5.1.6",
+        "bcrypt": "^5.1.1"
+    }
+}

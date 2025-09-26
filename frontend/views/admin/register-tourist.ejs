@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        <%= title %>
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/main.css">
+</head>
+
+<body class="bg-dark text-light">
+    <nav class="navbar navbar-dark bg-dark border-bottom border-secondary">
+        <div class="container-fluid">
+            <a href="/admin" class="navbar-brand"><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+            <div class="d-flex align-items-center">
+                <button class="btn btn-sm btn-outline-light me-2" id="langToggle">
+                    <i class="fas fa-language me-1"></i>
+                    <span data-translate="nav.language">Language</span>
+                </button>
+                <span class="navbar-text">Blockchain + KYC Registration</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-4">
+                <div class="card bg-card border-0 mb-3">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-book me-2"></i>Documentation</h6>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-white-75 small">Use the tools below to verify documents and understand the flow.
+                        </p>
+                    </div>
+                </div>
+                <div class="card bg-card border-0">
+                    <div class="card-header">
+                        <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Tips</h6>
+                    </div>
+                    <div class="card-body small text-white-75">
+                        <ul class="mb-0">
+                            <li>Verify the passport/Aadhaar before registration.</li>
+                            <li>Ensure arrival and departure dates are valid.</li>
+                            <li>Provide the generated TouristID and OTP to the user.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-8">
+                <div class="card bg-card border-0">
+                    <div class="card-header d-flex align-items-center justify-content-between">
+                        <h5 class="mb-0"><i class="fas fa-user-plus me-2"></i>Register Tourist</h5>
+                        <div class="small text-white-50">All fields required unless marked optional</div>
+                    </div>
+                    <div class="card-body">
+                        <form id="registerTouristForm" class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="firstName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="lastName" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Email</label>
+                                <input type="email" name="email" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" name="phone" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Wallet Address (optional)</label>
+                                <input type="text" name="wallet" class="form-control"
+                                    placeholder="0x... (auto-generated if empty)">
+                                <small class="text-muted">A new wallet will be generated automatically if left
+                                    empty</small>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Country</label>
+                                <input type="text" name="country" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Document Type</label>
+                                <select name="documentType" class="form-select">
+                                    <option value="passport" selected>Passport</option>
+                                    <option value="aadhaar">Aadhaar</option>
+                                    <option value="national_id">National ID</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">KYC Document ID</label>
+                                <input type="text" name="kycId" class="form-control"
+                                    placeholder="e.g. Passport No / Aadhaar" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Arrival Date</label>
+                                <input type="date" name="arrivalDate" class="form-control" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Departure Date</label>
+                                <input type="date" name="departureDate" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Emergency Contact</label>
+                                <input type="text" name="emergencyContact" class="form-control"
+                                    placeholder="+11234567890" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Address (optional)</label>
+                                <input type="text" name="address" class="form-control" placeholder="Hotel / Residence">
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label">Purpose of Visit (optional)</label>
+                                <input type="text" name="purposeOfVisit" class="form-control"
+                                    placeholder="Tourism / Business">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Accommodation Details (optional)</label>
+                                <input type="text" name="accommodationDetails" class="form-control"
+                                    placeholder="Hotel name, etc.">
+                            </div>
+
+                            <div class="col-12">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" value="1" id="consent" required>
+                                    <label class="form-check-label" for="consent">
+                                        I confirm documents are verified as per KYC policy
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="col-12">
+                                <div class="d-flex gap-2 align-items-center mb-3">
+                                    <button type="button" id="btnVerifyKyc" class="btn btn-outline-info">
+                                        <i class="fas fa-id-card me-2"></i>Verify Document
+                                    </button>
+                                    <span id="kycStatus" class="small text-white-50">KYC not verified</span>
+                                </div>
+                                <div class="d-flex gap-2 align-items-center">
+                                    <button type="submit" class="btn btn-teal" id="btnRegister" disabled><i
+                                            class="fas fa-save me-2"></i>Register</button>
+                                    <button type="button" id="btnGetOtp" class="btn btn-outline-warning" disabled><i
+                                            class="fas fa-key me-2"></i>Get OTP</button>
+                                    <span id="otpHint" class="small text-white-50"></span>
+                                </div>
+                            </div>
+                        </form>
+
+                        <div id="result" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/register-tourist.js"></script>
+    <script>
+        let kycVerified = false;
+        let kycVerificationData = null;
+
+        // Listen for messages from KYC verifier popup
+        window.addEventListener('message', function (event) {
+            if (event.data.type === 'KYC_VERIFIED') {
+                kycVerified = true;
+                kycVerificationData = event.data.data;
+
+                // Store in global window object for register-tourist.js to access
+                window.kycVerified = true;
+                window.kycVerificationData = event.data.data;
+
+                updateKYCStatus(true);
+                document.getElementById('btnRegister').disabled = false;
+            }
+        });
+
+        // Update KYC status display
+        function updateKYCStatus(verified) {
+            const statusElement = document.getElementById('kycStatus');
+            const verifyButton = document.getElementById('btnVerifyKyc');
+
+            if (verified) {
+                statusElement.innerHTML = '<i class="fas fa-check-circle text-success me-1"></i>KYC verified';
+                statusElement.className = 'small text-success';
+                verifyButton.innerHTML = '<i class="fas fa-check me-2"></i>Re-verify Document';
+                verifyButton.className = 'btn btn-outline-success';
+            } else {
+                statusElement.innerHTML = '<i class="fas fa-times-circle text-danger me-1"></i>KYC not verified';
+                statusElement.className = 'small text-danger';
+                verifyButton.innerHTML = '<i class="fas fa-id-card me-2"></i>Verify Document';
+                verifyButton.className = 'btn btn-outline-info';
+            }
+        }
+
+        // Open KYC verifier in popup window
+        function openKYCVerifier() {
+            const docType = document.querySelector('select[name="documentType"]').value;
+            const docNumber = document.querySelector('input[name="kycId"]').value;
+
+            if (!docNumber) {
+                alert('Please enter a KYC Document ID first');
+                return;
+            }
+
+            // Build URL with parameters
+            const url = `http://localhost:3001/index.html?type=${encodeURIComponent(docType)}&number=${encodeURIComponent(docNumber)}`;
+
+            // Open in popup window
+            const popup = window.open(url, 'kycVerifier', 'width=600,height=700,scrollbars=yes,resizable=yes');
+
+            if (!popup) {
+                alert('Popup blocked! Please allow popups for this site and try again.');
+                return;
+            }
+
+            // Focus on popup
+            popup.focus();
+        }
+
+        // Initialize KYC verification button
+        document.addEventListener('DOMContentLoaded', function () {
+            const verifyButton = document.getElementById('btnVerifyKyc');
+            if (verifyButton) {
+                verifyButton.addEventListener('click', openKYCVerifier);
+            }
+
+            // Initialize global window variables
+            window.kycVerified = false;
+            window.kycVerificationData = null;
+
+            // Initial status
+            updateKYCStatus(false);
+        });
+    </script>
+    
+    <!-- Universal Language Switcher -->
+    <script src="/js/universal-language-switcher.js"></script>
+</body>
+
+</html>

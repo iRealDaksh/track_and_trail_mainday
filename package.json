@@ -1,0 +1,25 @@
+{
+  "name": "tourisrtid-blockchain-cursor",
+  "version": "1.0.0",
+  "description": "A secure blockchain-based system for issuing and managing digital tourist IDs. This platform provides unique tourist IDs that can be used for verification at airports, hotels, checkpoints, and other facilities.",
+  "main": "test-integration.js",
+  "scripts": {
+    "start": "node test-integration.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Adiraj-kashyap/TourisrtID-Blockchain.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Adiraj-kashyap/TourisrtID-Blockchain/issues"
+  },
+  "homepage": "https://github.com/Adiraj-kashyap/TourisrtID-Blockchain#readme",
+  "dependencies": {
+    "axios": "^1.12.2",
+    "ethers": "^6.15.0"
+  }
+}

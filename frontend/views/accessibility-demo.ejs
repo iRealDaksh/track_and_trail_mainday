@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Emergency Demo - STTSE</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/accessibility.css">
+    
+    <style>
+        .demo-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .demo-button {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            border: none;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 10px;
+        }
+        
+        .demo-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        
+        .voice-demo {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .accessibility-demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .demo-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-active {
+            background: #28a745;
+            color: white;
+        }
+        
+        .status-inactive {
+            background: #dc3545;
+            color: white;
+        }
+        
+        .demo-instructions {
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .voice-command-list {
+            background: rgb(255, 254, 254);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .voice-command-list h6 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+        
+        .voice-command-list ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .voice-command-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .voice-command-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .command-keyword {
+            background: #007bff;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-shield-alt me-2"></i>
+                STTSE - Accessibility Demo
+            </a>
+            <div class="navbar-nav ms-auto">
+                <a class="nav-link" href="/">
+                    <i class="fas fa-home me-2"></i>Home
+                </a>
+                <a class="nav-link" href="/emergency-contacts">
+                    <i class="fas fa-phone me-2"></i>Emergency Contacts
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-12 text-center mb-5">
+                <h1 class="display-4 mb-3">
+                    <i class="fas fa-universal-access me-3"></i>
+                    <span data-translate="accessibility.title">Accessibility Emergency System</span>
+                </h1>
+                <p class="lead" data-translate="accessibility.subtitle">Voice and text emergency features for elderly and disabled travelers</p>
+            </div>
+        </div>
+
+        <!-- Voice Recognition Demo -->
+        <div class="demo-section">
+            <h2><i class="fas fa-microphone me-2"></i><span data-translate="accessibility.voiceRecognition.title">Voice Recognition Demo</span></h2>
+            <div class="voice-demo">
+                <h4 data-translate="accessibility.voiceRecognition.subtitle">Try Voice Commands</h4>
+                <p data-translate="accessibility.voiceRecognition.description">Click the button below and say one of the emergency commands</p>
+                <button class="demo-button" id="startVoiceDemo">
+                    <i class="fas fa-microphone me-2"></i>
+                    <span data-translate="accessibility.voiceRecognition.startButton">Start Voice Recognition</span>
+                    <span class="demo-status status-inactive" id="voiceStatus" data-translate="accessibility.voiceRecognition.statusInactive">Inactive</span>
+                </button>
+                <div id="voiceFeedback" class="mt-3"></div>
+            </div>
+            
+            <div class="voice-command-list">
+                <h6><i class="fas fa-list me-2"></i><span data-translate="accessibility.voiceCommands.title">Available Voice Commands</span></h6>
+                <ul>
+                    <li><span class="command-keyword">"Help"</span> - <span data-translate="accessibility.voiceCommands.help">General emergency assistance</span></li>
+                    <li><span class="command-keyword">"Emergency"</span> - <span data-translate="accessibility.voiceCommands.emergency">General emergency assistance</span></li>
+                    <li><span class="command-keyword">"SOS"</span> - <span data-translate="accessibility.voiceCommands.sos">General emergency assistance</span></li>
+                    <li><span class="command-keyword">"Medical"</span> - <span data-translate="accessibility.voiceCommands.medical">Medical emergency</span></li>
+                    <li><span class="command-keyword">"Police"</span> - <span data-translate="accessibility.voiceCommands.police">Police emergency</span></li>
+                    <li><span class="command-keyword">"Fire"</span> - <span data-translate="accessibility.voiceCommands.fire">Fire emergency</span></li>
+                    <li><span class="command-keyword">"Where am I"</span> - <span data-translate="accessibility.voiceCommands.whereAmI">Get current location</span></li>
+                    <li><span class="command-keyword">"Contacts"</span> - <span data-translate="accessibility.voiceCommands.contacts">List emergency contacts</span></li>
+                    <li><span class="command-keyword">"Stop"</span> - <span data-translate="accessibility.voiceCommands.stop">Cancel emergency</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Accessibility Features Demo -->
+        <div class="demo-section">
+            <h2><i class="fas fa-cog me-2"></i>Accessibility Features</h2>
+            <div class="accessibility-demo-grid">
+                <div class="feature-card">
+                    <h5><i class="fas fa-eye me-2"></i>High Contrast Mode</h5>
+                    <p>Enhanced visibility for users with visual impairments</p>
+                    <button class="demo-button" id="toggleHighContrast">
+                        <i class="fas fa-adjust me-2"></i>Toggle High Contrast
+                    </button>
+                </div>
+                
+                <div class="feature-card">
+                    <h5><i class="fas fa-text-height me-2"></i>Large Text Mode</h5>
+                    <p>Increased font sizes for better readability</p>
+                    <button class="demo-button" id="toggleLargeText">
+                        <i class="fas fa-font me-2"></i>Toggle Large Text
+                    </button>
+                </div>
+                
+                <div class="feature-card">
+                    <h5><i class="fas fa-volume-up me-2"></i>Text-to-Speech</h5>
+                    <p>Audio feedback for all interface elements</p>
+                    <button class="demo-button" id="testTTS">
+                        <i class="fas fa-play me-2"></i>Test Text-to-Speech
+                    </button>
+                </div>
+                
+                <div class="feature-card">
+                    <h5><i class="fas fa-hand-paper me-2"></i>Gesture Controls</h5>
+                    <p>Touch gestures for emergency activation</p>
+                    <button class="demo-button" id="testGesture">
+                        <i class="fas fa-hand-paper me-2"></i>Test Gesture
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Types Demo -->
+        <div class="demo-section">
+            <h2><i class="fas fa-exclamation-triangle me-2"></i>Emergency Types</h2>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-exclamation-triangle fa-3x text-danger mb-3"></i>
+                        <h5>SOS Emergency</h5>
+                        <p>General emergency assistance</p>
+                        <button class="demo-button" data-type="sos">
+                            <i class="fas fa-exclamation-triangle me-2"></i>Test SOS
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-ambulance fa-3x text-success mb-3"></i>
+                        <h5>Medical Emergency</h5>
+                        <p>Medical assistance required</p>
+                        <button class="demo-button" data-type="medical">
+                            <i class="fas fa-ambulance me-2"></i>Test Medical
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-shield-alt fa-3x text-primary mb-3"></i>
+                        <h5>Police Emergency</h5>
+                        <p>Law enforcement required</p>
+                        <button class="demo-button" data-type="police">
+                            <i class="fas fa-shield-alt me-2"></i>Test Police
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 mb-3">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-fire fa-3x text-warning mb-3"></i>
+                        <h5>Fire Emergency</h5>
+                        <p>Fire department required</p>
+                        <button class="demo-button" data-type="fire">
+                            <i class="fas fa-fire me-2"></i>Test Fire
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Instructions -->
+        <div class="demo-instructions">
+            <h5><i class="fas fa-info-circle me-2"></i>How to Use This Demo</h5>
+            <ol>
+                <li><strong>Voice Recognition:</strong> Click "Start Voice Recognition" and speak one of the emergency commands clearly</li>
+                <li><strong>Accessibility Features:</strong> Toggle high contrast and large text modes to see the interface adapt</li>
+                <li><strong>Emergency Types:</strong> Click any emergency type button to simulate an emergency alert</li>
+                <li><strong>Text-to-Speech:</strong> Click "Test Text-to-Speech" to hear audio feedback</li>
+                <li><strong>Gesture Controls:</strong> On touch devices, swipe up to trigger emergency</li>
+            </ol>
+        </div>
+
+        <!-- Keyboard Shortcuts -->
+        <div class="demo-section">
+            <h2><i class="fas fa-keyboard me-2"></i>Keyboard Shortcuts</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h6>Emergency Shortcuts</h6>
+                        <ul class="list-unstyled">
+                            <li><kbd>Alt</kbd> + <kbd>E</kbd> - Open accessibility panel</li>
+                            <li><kbd>Alt</kbd> + <kbd>V</kbd> - Toggle voice control</li>
+                            <li><kbd>Alt</kbd> + <kbd>S</kbd> - Trigger SOS emergency</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="feature-card">
+                        <h6>Accessibility Shortcuts</h6>
+                        <ul class="list-unstyled">
+                            <li><kbd>Ctrl</kbd> + <kbd>T</kbd> - Toggle theme</li>
+                            <li><kbd>Ctrl</kbd> + <kbd>+</kbd> - Increase text size</li>
+                            <li><kbd>Ctrl</kbd> + <kbd>-</kbd> - Decrease text size</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Status -->
+        <div class="demo-section">
+            <h2><i class="fas fa-chart-line me-2"></i>Demo Status</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-microphone fa-2x text-primary mb-3"></i>
+                        <h6>Voice Recognition</h6>
+                        <span class="demo-status status-inactive" id="voiceRecognitionStatus">Inactive</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-volume-up fa-2x text-success mb-3"></i>
+                        <h6>Text-to-Speech</h6>
+                        <span class="demo-status status-active" id="ttsStatus">Active</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card text-center">
+                        <i class="fas fa-hand-paper fa-2x text-info mb-3"></i>
+                        <h6>Gesture Controls</h6>
+                        <span class="demo-status status-active" id="gestureStatus">Active</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Accessibility Emergency JS -->
+    <script src="/js/accessibility-emergency.js"></script>
+    
+    <script>
+        class AccessibilityDemo {
+            constructor() {
+                this.isVoiceActive = false;
+                this.isHighContrast = false;
+                this.isLargeText = false;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupDemoFeatures();
+            }
+
+            setupEventListeners() {
+                // Voice recognition demo
+                document.getElementById('startVoiceDemo').addEventListener('click', () => {
+                    this.toggleVoiceDemo();
+                });
+
+                // Accessibility features
+                document.getElementById('toggleHighContrast').addEventListener('click', () => {
+                    this.toggleHighContrast();
+                });
+
+                document.getElementById('toggleLargeText').addEventListener('click', () => {
+                    this.toggleLargeText();
+                });
+
+                document.getElementById('testTTS').addEventListener('click', () => {
+                    this.testTextToSpeech();
+                });
+
+                document.getElementById('testGesture').addEventListener('click', () => {
+                    this.testGesture();
+                });
+
+                // Emergency type buttons
+                document.querySelectorAll('[data-type]').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const type = e.currentTarget.dataset.type;
+                        this.testEmergency(type);
+                    });
+                });
+            }
+
+            setupDemoFeatures() {
+                // Initialize accessibility emergency system if available
+                if (window.accessibilityEmergency) {
+                    // Override voice command processing for demo
+                    const originalProcessVoiceCommand = window.accessibilityEmergency.processVoiceCommand.bind(window.accessibilityEmergency);
+                    
+                    window.accessibilityEmergency.processVoiceCommand = (transcript) => {
+                        this.updateVoiceFeedback(`Voice command received: "${transcript}"`);
+                        originalProcessVoiceCommand(transcript);
+                    };
+                }
+            }
+
+            toggleVoiceDemo() {
+                if (this.isVoiceActive) {
+                    this.stopVoiceDemo();
+                } else {
+                    this.startVoiceDemo();
+                }
+            }
+
+            startVoiceDemo() {
+                if (window.accessibilityEmergency) {
+                    window.accessibilityEmergency.startVoiceRecognition();
+                    this.isVoiceActive = true;
+                    this.updateVoiceStatus('Active');
+                    this.updateVoiceFeedback('Voice recognition started. Say an emergency command.');
+                } else {
+                    this.updateVoiceFeedback('Voice recognition not available in this browser.');
+                }
+            }
+
+            stopVoiceDemo() {
+                if (window.accessibilityEmergency) {
+                    window.accessibilityEmergency.stopVoiceRecognition();
+                    this.isVoiceActive = false;
+                    this.updateVoiceStatus('Inactive');
+                    this.updateVoiceFeedback('Voice recognition stopped.');
+                }
+            }
+
+            toggleHighContrast() {
+                this.isHighContrast = !this.isHighContrast;
+                document.body.classList.toggle('high-contrast', this.isHighContrast);
+                
+                const btn = document.getElementById('toggleHighContrast');
+                btn.innerHTML = this.isHighContrast ? 
+                    '<i class="fas fa-adjust me-2"></i>Disable High Contrast' :
+                    '<i class="fas fa-adjust me-2"></i>Enable High Contrast';
+            }
+
+            toggleLargeText() {
+                this.isLargeText = !this.isLargeText;
+                document.body.classList.toggle('large-text', this.isLargeText);
+                
+                const btn = document.getElementById('toggleLargeText');
+                btn.innerHTML = this.isLargeText ? 
+                    '<i class="fas fa-font me-2"></i>Disable Large Text' :
+                    '<i class="fas fa-font me-2"></i>Enable Large Text';
+            }
+
+            testTextToSpeech() {
+                if (window.accessibilityEmergency) {
+                    window.accessibilityEmergency.speak("This is a text-to-speech test. The accessibility system is working correctly.");
+                } else {
+                    alert('Text-to-speech not available. This is a demo message.');
+                }
+            }
+
+            testGesture() {
+                alert('Gesture test: Swipe up on touch devices to trigger emergency. This is a demo.');
+            }
+
+            testEmergency(type) {
+                if (window.accessibilityEmergency) {
+                    window.accessibilityEmergency.triggerVoiceEmergency(type, 'demo button');
+                } else {
+                    alert(`Demo: ${type.toUpperCase()} emergency triggered!`);
+                }
+            }
+
+            updateVoiceStatus(status) {
+                const statusElement = document.getElementById('voiceStatus');
+                const recognitionStatus = document.getElementById('voiceRecognitionStatus');
+                
+                statusElement.textContent = status;
+                statusElement.className = `demo-status ${status === 'Active' ? 'status-active' : 'status-inactive'}`;
+                
+                if (recognitionStatus) {
+                    recognitionStatus.textContent = status;
+                    recognitionStatus.className = `demo-status ${status === 'Active' ? 'status-active' : 'status-inactive'}`;
+                }
+            }
+
+            updateVoiceFeedback(message) {
+                const feedback = document.getElementById('voiceFeedback');
+                feedback.textContent = message;
+                feedback.style.color = message.includes('not available') ? '#dc3545' : '#28a745';
+            }
+        }
+
+        // Initialize demo when DOM is loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            window.accessibilityDemo = new AccessibilityDemo();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KYC Verification - Tourist ID Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #333;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        select:focus,
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .result.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .result.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .result.loading {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        .dummy-data {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .dummy-data h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .dummy-item {
+            background: white;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .dummy-item:hover {
+            background: #f0f0f0;
+        }
+
+        .dummy-item strong {
+            color: #667eea;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Back button removed - auto-verification only -->
+
+    <div class="container">
+        <div class="header">
+            <h1>🔐 KYC Verification</h1>
+            <p>Verify passport or Aadhaar document before registration</p>
+        </div>
+
+        <form id="kycForm">
+            <div class="form-group">
+                <label for="documentType">Document Type</label>
+                <select id="documentType" required disabled>
+                    <option value="">Select document type</option>
+                    <option value="passport">Passport</option>
+                    <option value="aadhaar">Aadhaar Card</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="documentNumber">Document Number</label>
+                <input type="text" id="documentNumber" placeholder="Enter document number" required disabled>
+            </div>
+
+            <button type="submit" class="btn" id="verifyBtn" disabled>
+                Verifying Document...
+            </button>
+        </form>
+
+        <div id="result"></div>
+
+        <!-- Dummy data section removed - using database only -->
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3001/api';
+        let verificationResult = null;
+
+        // Auto-populate and verify on page load
+        window.addEventListener('load', function () {
+            const urlParams = new URLSearchParams(window.location.search);
+            const documentType = urlParams.get('type') || 'passport';
+            const documentNumber = urlParams.get('number') || '';
+
+            if (documentNumber) {
+                // Auto-populate fields
+                document.getElementById('documentType').value = documentType;
+                document.getElementById('documentNumber').value = documentNumber;
+
+                // Auto-verify
+                autoVerify(documentNumber, documentType);
+            } else {
+                // No parameters provided, show error
+                document.getElementById('result').innerHTML = `
+                    <div class="result error">
+                        ❌ <strong>No Document Information Provided</strong><br>
+                        Please access this page through the admin registration form.
+                    </div>
+                `;
+            }
+        });
+
+        // Auto-verify function
+        async function autoVerify(documentNumber, documentType) {
+            const resultDiv = document.getElementById('result');
+            const verifyBtn = document.getElementById('verifyBtn');
+
+            // Show loading
+            verifyBtn.disabled = true;
+            verifyBtn.textContent = 'Verifying...';
+            resultDiv.innerHTML = '<div class="result loading">🔍 Verifying document...</div>';
+
+            try {
+                const response = await fetch(`${API_BASE}/verify`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        document_number: documentNumber,
+                        document_type: documentType
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success && data.verified) {
+                    verificationResult = data.data;
+                    resultDiv.innerHTML = `
+                        <div class="result success">
+                            ✅ <strong>Document Verified Successfully!</strong><br>
+                            <strong>Name:</strong> ${data.data.full_name}<br>
+                            <strong>Nationality:</strong> ${data.data.nationality}<br>
+                            <strong>DOB:</strong> ${data.data.date_of_birth}<br>
+                            ${data.data.document_expiry ? `<strong>Expiry:</strong> ${data.data.document_expiry}<br>` : ''}
+                            <button class="btn" onclick="proceedToRegistration()" style="margin-top: 15px;">
+                                Continue Registration
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    resultDiv.innerHTML = `
+                        <div class="result error">
+                            ❌ <strong>Verification Failed</strong><br>
+                            ${data.message || 'Document not found in KYC database'}
+                        </div>
+                        <div class="authority-contact" style="
+                            background: #fff3cd;
+                            border: 2px solid #ffeaa7;
+                            border-radius: 10px;
+                            padding: 20px;
+                            margin-top: 20px;
+                            text-align: center;
+                        ">
+                            <h3 style="color: #856404; margin-bottom: 15px;">🚨 Contact Authorities</h3>
+                            <p style="color: #856404; margin-bottom: 15px;">
+                                <strong>Document verification failed.</strong> Please contact the nearest authorities for assistance.
+                            </p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                                <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #ffeaa7;">
+                                    <h4 style="color: #856404; margin: 0 0 10px 0;">🚨 Emergency Services</h4>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Police Emergency:</strong> 100</p>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Tourist Helpline:</strong> 1363</p>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Medical Emergency:</strong> 108</p>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Fire Service:</strong> 101</p>
+                                </div>
+                                <div style="background: white; padding: 15px; border-radius: 8px; border: 1px solid #ffeaa7;">
+                                    <h4 style="color: #856404; margin: 0 0 10px 0;">🏢 Immigration Office</h4>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Phone:</strong> +91-11-2341-1234</p>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Email:</strong> immigration@gov.in</p>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Hours:</strong> 9 AM - 5 PM</p>
+                                    <p style="margin: 5px 0; color: #333;"><strong>Location:</strong> Nearest Airport/Station</p>
+                                </div>
+                            </div>
+                            <div style="background: #e8f5e8; border: 1px solid #c3e6cb; border-radius: 8px; padding: 15px; margin-bottom: 15px;">
+                                <h4 style="color: #155724; margin: 0 0 10px 0;">📍 Nearest Police Stations</h4>
+                                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 14px;">
+                                    <div>
+                                        <p style="margin: 3px 0; color: #333;"><strong>Airport Police:</strong> +91-11-2565-1000</p>
+                                        <p style="margin: 3px 0; color: #333;"><strong>Railway Police:</strong> +91-11-2565-2000</p>
+                                    </div>
+                                    <div>
+                                        <p style="margin: 3px 0; color: #333;"><strong>Tourist Police:</strong> +91-11-2565-3000</p>
+                                        <p style="margin: 3px 0; color: #333;"><strong>Cyber Crime:</strong> +91-11-2565-4000</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="background: #f8d7da; border: 1px solid #f5c6cb; border-radius: 8px; padding: 15px; margin-top: 15px;">
+                                <h4 style="color: #721c24; margin: 0 0 10px 0;">⚠️ Important Notice</h4>
+                                <p style="color: #721c24; margin: 0 0 15px 0; font-size: 14px;">
+                                    If you believe this is an error, please visit the nearest police station or immigration office with your original documents for manual verification.
+                                </p>
+                                <button onclick="closeWindow()" style="
+                                    background: #dc3545;
+                                    color: white;
+                                    border: none;
+                                    padding: 10px 20px;
+                                    border-radius: 5px;
+                                    cursor: pointer;
+                                    font-weight: bold;
+                                ">
+                                    Close Window
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Verification error:', error);
+                resultDiv.innerHTML = `
+                    <div class="result error">
+                        ❌ <strong>Verification Error</strong><br>
+                        Unable to connect to verification service
+                    </div>
+                `;
+            } finally {
+                verifyBtn.disabled = false;
+                verifyBtn.textContent = 'Verify Document';
+            }
+        }
+
+        // Handle form submission (now just for manual verification if needed)
+        document.getElementById('kycForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const documentType = document.getElementById('documentType').value;
+            const documentNumber = document.getElementById('documentNumber').value;
+            await autoVerify(documentNumber, documentType);
+        });
+
+        // Proceed to registration with verified data
+        function proceedToRegistration() {
+            if (verificationResult) {
+                // Store verification result in sessionStorage for parent window
+                sessionStorage.setItem('kycVerification', JSON.stringify(verificationResult));
+
+                // Send message to parent window if it exists
+                if (window.opener) {
+                    window.opener.postMessage({
+                        type: 'KYC_VERIFIED',
+                        data: verificationResult
+                    }, '*');
+                }
+
+                // Show success message before closing
+                setTimeout(() => {
+                    window.close();
+                }, 1000);
+            }
+        }
+
+        // Close window function
+        function closeWindow() {
+            window.close();
+        }
+
+        // No goBack function needed - auto-verification only
+    </script>
+</body>
+
+</html>

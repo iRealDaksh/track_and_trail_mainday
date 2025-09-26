@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/main.css" />
+  </head>
+  <body class="brand-theme">
+    <div class="position-fixed top-0 end-0 p-3" style="z-index: 1080">
+      <button class="btn btn-sm btn-outline-light" id="langToggle">
+        <i class="fas fa-language me-1"></i>
+        <span data-translate="nav.language">Language</span>
+      </button>
+    </div>
+    <div class="container-fluid vh-100 d-flex align-items-center">
+      <div class="row w-100 justify-content-center">
+        <div class="col-md-6 col-lg-5">
+          <div class="card bg-card border-0 shadow-lg">
+            <div class="card-body p-5">
+              <!-- Header -->
+              <div class="text-center mb-4">
+                <div class="mb-3">
+                  <i class="fas fa-shield-alt text-teal fa-3x"></i>
+                </div>
+                <h2 class="text-white fw-bold" data-translate="auth.joinSttse">Join STTSE</h2>
+                <p class="text-white-75" data-translate="auth.createDigitalIdentity">
+                  Create your digital tourist identity
+                </p>
+              </div>
+
+              <!-- Registration Form -->
+              <form id="registerForm">
+                <!-- Role Selection -->
+                <div class="mb-4">
+                  <label class="form-label text-white" data-translate="auth.registerAs"
+                    >I want to register as:</label
+                  >
+                  <div class="row g-2">
+                    <div class="col-6">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="role"
+                        id="tourist"
+                        value="tourist"
+                        checked
+                      />
+                      <label class="btn btn-outline-teal w-100" for="tourist">
+                        <i class="fas fa-user me-2"></i><span data-translate="auth.tourist">Tourist</span>
+                      </label>
+                    </div>
+                    <div class="col-6">
+                      <input
+                        type="radio"
+                        class="btn-check"
+                        name="role"
+                        id="guide"
+                        value="guide"
+                      />
+                      <label class="btn btn-outline-teal w-100" for="guide">
+                        <i class="fas fa-map-signs me-2"></i><span data-translate="auth.guide">Guide</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Personal Information -->
+                <div class="row g-3 mb-3">
+                  <div class="col-6">
+                    <label class="form-label" data-translate="auth.firstName">First Name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="firstName"
+                      required
+                    />
+                  </div>
+                  <div class="col-6">
+                    <label class="form-label" data-translate="auth.lastName">Last Name</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="lastName"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" data-translate="auth.emailAddress">Email Address</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    id="email"
+                    required
+                  />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label" data-translate="auth.phoneNumber">Phone Number</label>
+                  <input type="tel" class="form-control" id="phone" required />
+                </div>
+
+                <div class="mb-3">
+                  <label class="form-label text-white" data-translate="auth.password">Password</label>
+                  <div class="position-relative">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="password"
+                      required
+                      minlength="6"
+                    />
+                    <button
+                      type="button"
+                      class="btn position-absolute top-50 end-0 translate-middle-y me-2 p-1"
+                      onclick="togglePassword('password')"
+                    >
+                      <i class="fas fa-eye text-white-50"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <label class="form-label text-white" data-translate="auth.confirmPassword">Confirm Password</label>
+                  <div class="position-relative">
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="confirmPassword"
+                      required
+                      minlength="6"
+                    />
+                    <button
+                      type="button"
+                      class="btn position-absolute top-50 end-0 translate-middle-y me-2 p-1"
+                      onclick="togglePassword('confirmPassword')"
+                    >
+                      <i class="fas fa-eye text-white-50"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Emergency Contact (for tourists) -->
+                <div id="emergencyContactSection">
+                  <h6 class="text-white mb-3" data-translate="auth.emergencyContact">Emergency Contact</h6>
+                  <div class="row g-3 mb-3">
+                    <div class="col-8">
+                      <label class="form-label" data-translate="auth.contactName">Contact Name</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="emergencyName"
+                      />
+                    </div>
+                    <div class="col-4">
+                      <label class="form-label" data-translate="auth.relationship">Relationship</label>
+                      <select class="form-select" id="emergencyRelation">
+                        <option value="family" data-translate="auth.family">Family</option>
+                        <option value="friend" data-translate="auth.friend">Friend</option>
+                        <option value="colleague" data-translate="auth.colleague">Colleague</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label" data-translate="auth.contactPhone">Contact Phone</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="emergencyPhone"
+                    />
+                  </div>
+                </div>
+
+                <!-- Terms and Conditions -->
+                <div class="mb-4">
+                  <div class="form-check">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="agreeTerms"
+                      required
+                    />
+                    <label
+                      class="form-check-label text-white-75"
+                      for="agreeTerms"
+                    >
+                      <span data-translate="auth.agreeToTerms">I agree to the</span>
+                      <a href="#" class="text-teal" data-translate="auth.termsOfService">Terms of Service</a> <span data-translate="auth.and">and</span>
+                      <a href="#" class="text-teal" data-translate="auth.privacyPolicy">Privacy Policy</a>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid mb-3">
+                  <button type="submit" class="btn btn-teal btn-lg">
+                    <i class="fas fa-user-plus me-2"></i>
+                    <span data-translate="auth.createAccount">Create Account</span>
+                  </button>
+                </div>
+
+                <!-- Login Link -->
+                <div class="text-center">
+                  <p class="text-white-75">
+                    <span data-translate="auth.alreadyHaveAccount">Already have an account?</span>
+                    <a href="/login" class="text-teal text-decoration-none" data-translate="auth.signInHere"
+                      >Sign in here</a
+                    >
+                  </p>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Features Column -->
+        <div class="col-md-6 col-lg-4 d-none d-md-block">
+          <div class="ps-4">
+            <h3 class="text-white fw-bold mb-4" data-translate="auth.whyJoinSttse">Why Join STTSE?</h3>
+
+            <div class="feature-list">
+              <div class="d-flex align-items-start mb-3">
+                <div class="feature-icon-sm bg-danger rounded-circle p-2 me-3">
+                  <i class="fas fa-exclamation-triangle text-white"></i>
+                </div>
+                <div>
+                  <h6 class="text-white mb-1" data-translate="auth.oneTapEmergency">One-Tap Emergency</h6>
+                  <p class="text-white-75 small" data-translate="auth.oneTapEmergencyDesc">
+                    Instant SOS alerts with GPS location to authorities and
+                    contacts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start mb-3">
+                <div class="feature-icon-sm bg-teal rounded-circle p-2 me-3">
+                  <i class="fas fa-id-card text-white"></i>
+                </div>
+                <div>
+                  <h6 class="text-white mb-1" data-translate="auth.digitalIdentity">Digital Identity</h6>
+                  <p class="text-white-75 small" data-translate="auth.digitalIdentityDesc">
+                    Secure blockchain-based tourist verification and
+                    credentials.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start mb-3">
+                <div class="feature-icon-sm bg-success rounded-circle p-2 me-3">
+                  <i class="fas fa-satellite-dish text-white"></i>
+                </div>
+                <div>
+                  <h6 class="text-white mb-1" data-translate="auth.realTimeTracking">Real-Time Tracking</h6>
+                  <p class="text-white-75 small" data-translate="auth.realTimeTrackingDesc">
+                    Live location monitoring with geofencing safety alerts.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start mb-3">
+                <div class="feature-icon-sm bg-info rounded-circle p-2 me-3">
+                  <i class="fas fa-users text-white"></i>
+                </div>
+                <div>
+                  <h6 class="text-white mb-1" data-translate="auth.verifiedGuides">Verified Guides</h6>
+                  <p class="text-white-75 small" data-translate="auth.verifiedGuidesDesc">
+                    Connect with certified local experts for better experiences.
+                  </p>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start">
+                <div class="feature-icon-sm bg-warning rounded-circle p-2 me-3">
+                  <i class="fas fa-chart-line text-white"></i>
+                </div>
+                <div>
+                  <h6 class="text-white mb-1" data-translate="auth.smartAnalytics">Smart Analytics</h6>
+                  <p class="text-white-75 small" data-translate="auth.smartAnalyticsDesc">
+                    AI-powered safety insights and travel recommendations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div
+      class="modal fade"
+      id="successModal"
+      tabindex="-1"
+      data-bs-backdrop="static"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-success text-white border-0">
+          <div class="modal-header border-0">
+            <h5 class="modal-title">
+              <i class="fas fa-check-circle me-2"></i>
+              <span data-translate="auth.registrationSuccessful">Registration Successful!</span>
+            </h5>
+          </div>
+          <div class="modal-body text-center">
+            <div class="mb-3">
+              <i class="fas fa-shield-alt fa-3x"></i>
+            </div>
+            <h4 data-translate="auth.welcomeToSttse">Welcome to STTSE!</h4>
+            <p class="mb-3" data-translate="auth.accountCreatedSuccessfully">Your account has been created successfully.</p>
+            <div class="alert alert-light text-dark">
+              <strong data-translate="auth.yourDigitalId">Your Digital ID:</strong>
+              <span id="digitalIdDisplay"></span>
+            </div>
+            <p class="small" data-translate="auth.accessAllFeatures">
+              You can now access all STTSE features. Start your safe travel
+              journey today!
+            </p>
+          </div>
+          <div class="modal-footer border-0 justify-content-center">
+            <a href="/login" class="btn btn-light me-2">
+              <i class="fas fa-sign-in-alt me-2"></i><span data-translate="auth.signInNow">Sign In Now</span>
+            </a>
+            <a href="/tourist" class="btn btn-outline-light">
+              <i class="fas fa-route me-2"></i><span data-translate="auth.exploreDashboard">Explore Dashboard</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Universal Language Switcher -->
+    <script src="/js/universal-language-switcher.js"></script>
+
+    <!-- Custom JS -->
+    <script src="/js/auth.js"></script>
+  </body>
+</html>
